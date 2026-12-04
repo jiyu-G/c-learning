@@ -1,27 +1,22 @@
 #include <iostream>
 using namespace std;
-int maxyue(int a,int b)
+int fun(char *p)
 {
-    int max =a>b?a:b;
-    for(int i = max;i>0;i--)
+    int num=0;
+    while(*p!='\0')
     {
-        if(a%i==0&&b%i==0){return i;}
+        num=num*10+(*p-'0');
+        p++;
     }
-}
-int minbei(int a,int b)
-{
-    int max=a>b?a:b;
-    for(int i =max;i>0;i++)
-    {
-        if(i%a==0&&i%b==0){return i;}
-    }
+    return num;
 }
 int main() 
 {
-    int a=0,b=0;
-    cout << "请输入两个整数" << endl;
-    cin >> a >> b;
-    cout << "最大公约数为" << maxyue(a,b) << endl;
-    cout << "最小公倍数为" << minbei(a,b) << endl;
+   char a[15];
+   cout << "请输入一串数字字符" << endl;
+   cin >> a;
+   char *p=a;
+   cout << "转换后的整数为：" << fun(p) << endl;
+
     return 0;
 }
